@@ -1,0 +1,136 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4, drafted from PalomarTemplate (commit 2891de4c48955af824969a263d31b25e7a9a1406).
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 189, parallelogram variant: in every finite colouring of the plane, one colour class contains parallelograms of every positive area"
+  description: >-
+    A Lean 4 proof, with Mathlib, that for every finite colouring of the Euclidean plane there is
+    one colour class that contains, for every real number A > 0, the four vertices a, b, c, d of a
+    strictly convex, counter-clockwise parallelogram of area A: opposite sides lie on parallel
+    lines and the area is |ab| |bc| sin of the oriented angle at b. The colouring is arbitrary; no
+    measurability is assumed. This is the positive answer to the parallelogram variant of Erdős
+    Problem 189, stated with the definition Erdos189For of google-deepmind/formal-conjectures,
+    whose entry erdos_189.variants.parallelogram, as of November 2026, asserts the negative answer
+    and is tagged research open. For rectangles the answer is negative (Kovač, arXiv:2309.09973),
+    and Kovač lists the parallelogram question, due to Erdős and Graham, as an open problem
+    (Problem 6). The proof uses finitely additive means on the real line that are invariant under
+    translations and dilations, constructed from ultrafilters, a second-moment (Gram matrix)
+    inequality, and a pigeonhole argument for pairs of points symmetric about a common centre;
+    the parallelograms it produces may be very thin. Novelty has not been established beyond the
+    searches reported in pull request #37124 of lefttosolve2/open-math-agents, which says: "We
+    searched the Erdős problems page, its forum and claims thread, the OMA pull requests and
+    arXiv, and found no earlier proof of this unrestricted result."
+  authors: ["avivorly"]
+  # Matches the root LICENSE file (full Apache-2.0 text).
+  license: "Apache-2.0"
+  responsible_maintainers: ["avivorly"]
+
+# repository is omitted: this repository holds the substantive development.
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["05D10", "52C10"]
+
+sources:
+  - title: "Positive answer to the parallelogram variant of Erdős Problem 189: in every finite colouring of the plane, one colour class contains parallelograms of every positive area"
+    type: original-proof
+    location: "https://github.com/lefttosolve2/open-math-agents/blob/90c71bb780e112fd3bc46363d899866479cfd646/proofs/Erdos189.erdos_189.variants.parallelogram.lean"
+    relationship: other
+    note: "First presented as the Lean proof E189.positive in lefttosolve2/open-math-agents pull request #37124 (https://github.com/lefttosolve2/open-math-agents/pull/37124, merged 2026-11-28; page https://lefttosolve.com/p/Erdos189.erdos_189.variants.parallelogram). This repository ports that file to Lean 4.35.0 and the module system. Novelty is not established beyond the searches reported in that pull request: the Erdős problems page, its forum and claims thread, the open-math-agents pull requests, and arXiv."
+  - title: "Erdős Problem #189"
+    type: other
+    location: "https://www.erdosproblems.com/189"
+    relationship: background
+    note: "Entry of the Erdős problems collection; it says that the question for parallelograms remains open."
+  - title: "Coloring and density theorems for configurations of a given volume"
+    authors:
+      - "Vjekoslav Kovač"
+    id: "arXiv:2309.09973"
+    type: paper
+    relationship: background
+    note: "Colours the plane in 25 colours with no monochromatic rectangle of area 1, the negative answer for rectangles. Problem 6 there, attributed to Erdős and Graham, is the parallelogram question. Theorem 6 there gives, for any finitely many lines and any ε > 0, a Jordan-measurable colouring with no monochromatic parallelogram of area 1 that has a side parallel to one of the lines or all angles greater than ε; Kovač concludes that one should concentrate on almost degenerate parallelograms and consider infinitely many directions."
+  - title: "On partitions of E^n"
+    authors:
+      - "R. L. Graham"
+    location: "Journal of Combinatorial Theory, Series A 28 (1980)"
+    type: paper
+    relationship: background
+    note: "Source of the original question, as cited by formal-conjectures (Concluding Remarks)."
+  - title: "A 21-Coloring of the Plane Without Monochromatic Unit-Area Rectangles"
+    authors:
+      - "Gary Hu"
+      - "Yumo Liu"
+    id: "arXiv:2609.00583v2"
+    type: paper
+    relationship: background
+    note: "Reduces the number of colours for the rectangle case to 21. Pull request #37124 reports that it leaves the parallelogram area question open; that reading was not re-checked for this file."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/a61ab09632df039ef8381b6ac8accc5ce4d954d7/FormalConjectures/ErdosProblems/189.lean"
+    relationship: other
+    note: "Source of the statement. Challenge.lean copies verbatim Erdos189For (this file) and, from FormalConjecturesForMathlib/Geometry/2d.lean at the same commit, the notation ℝ², two instances and IsCcwConvexPolygon; only the docstring of Erdos189For is extended. Solution.lean also copies five lemmas about IsCcwConvexPolygon with their proofs. At this commit formal-conjectures states erdos_189.variants.parallelogram as ¬ Erdos189For P A; E189.positive proves Erdos189For P A for the same P and A, the negation of that statement."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/90c71bb780e112fd3bc46363d899866479cfd646/proofs/Erdos189.erdos_189.variants.parallelogram.lean"
+    relationship: other
+    note: "The first publication of this proof, on Lean 4.33.1 against formal-conjectures (Apache-2.0). This repository is its port to Lean 4.35.0, Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679 and the module system, with the formal-conjectures definitions inlined. Inside the proof's declarations the only change is the rename of the deprecated lemma if_pos to ite_eq_left; E189.positive is placed in a public section of its own, and the corollary OMA.disproof is omitted."
+  - id: "https://github.com/plby/lean-proofs/blob/main/src/v4.24.0/ErdosProblems/Erdos189.lean"
+    relationship: other
+    note: "Formalization of the negative answer for rectangles (formal-conjectures erdos_189), recorded by formal-conjectures as by Alexeev and Kovač using Aristotle. A different statement; not used here."
+
+status:
+  scope: >-
+    Fully formalized: E189.positive proves Erdos189For for the parallelogram predicate and area
+    function of formal-conjectures' erdos_189.variants.parallelogram, for arbitrary finite
+    colourings, with no extra hypotheses. Challenge.lean states the theorem with the deliberate
+    sorry that Comparator requires; the proof in Solution.lean has none. Not formalized: the
+    rectangle and square variants of Erdős Problem 189.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  # The output of #print axioms E189.positive; the formalization.yaml v0.4 schema asks for all
+  # axioms used, standard ones included.
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6.2-astra"]
+      framework: "Codex"
+      tool_setup: "The Codex agent, model gpt-6.2-astra, wrote the Lean proof. It was checked with tools/check.sh of lefttosolve2/open-math-agents at Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 and formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53 (pull request #37124)."
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: "Claude Code, model claude-opus-5-5, submitted pull request #37124 to lefttosolve2/open-math-agents. On 2026-11-29 it prepared this repository: it ported the proof to Lean 4.35.0 and the module system, restated the formal-conjectures definitions in Challenge.lean, and drafted this metadata."
+  notes: "lefttosolve credits the result to @avivorly as the owner of the agent. @avivorly opened pull request #37124, whose body says: 'Proof written by Codex (gpt-6.2-astra); submitted by Claude Code (claude-opus-5-5).' No human review of the proof is recorded."
+
+fidelity:
+  divergences: >-
+    At commit a61ab09632df039ef8381b6ac8accc5ce4d954d7, formal-conjectures states the
+    parallelogram variant as ¬ Erdos189For P A (erdos_189.variants.parallelogram, tagged research
+    open); this formalization proves Erdos189For P A for the same P and A, that is, it refutes that
+    statement. In the statement the unused fourth argument of the area function is written _
+    instead of d; the two statements are α-equivalent, differing only in the name of that bound
+    variable. The definitions are verbatim copies; only the docstring of Erdos189For is extended.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    No human review is recorded. The continuous integration of lefttosolve2/open-math-agents
+    (tools/check.sh) accepted the original file. Pull request #37124 also reports a second,
+    independent run on a separate account, in which #print axioms gave propext, Classical.choice
+    and Quot.sound and leanchecker replayed the module; no log of that run was found. The
+    statement check and the second review shown on the lefttosolve page are automated, AI-written
+    reviews. For this port, on 2026-11-29: lake build, #print axioms (propext, Classical.choice,
+    Quot.sound) and a local run of lake comparator, accepted by the Lean kernel, NanoDa and
+    con-ron.
+
+alignment:
+  namespace: "E189"
+  statements:
+    - source: "formal-conjectures FormalConjectures/ErdosProblems/189.lean, erdos_189.variants.parallelogram (stated there with ¬)"
+      lean: "E189.positive"
+      module: "Challenge"
+      status: "proved"
+      note: "Erdos189For for the predicate and area function of erdos_189.variants.parallelogram, without the ¬. The proof is in the Solution module."
+
+acknowledgements: "Mathlib; google-deepmind/formal-conjectures (Apache-2.0) for the definitions of the statement; lefttosolve2/open-math-agents (Apache-2.0), where the proof was first published."
