@@ -7,7 +7,7 @@ project:
   description: >-
     A Lean 4 proof, with Mathlib, that for every finite colouring of the Euclidean plane there is
     one colour class that contains, for every real number A > 0, the four vertices a, b, c, d of a
-    strictly convex, counter-clockwise parallelogram of area A: opposite sides lie on parallel
+    strictly convex parallelogram of area A, in clockwise order: opposite sides lie on parallel
     lines and the area is |ab| |bc| sin of the oriented angle at b. The colouring is arbitrary; no
     measurability is assumed. This is the positive answer to the parallelogram variant of Erdős
     Problem 189, stated with the definition Erdos189For of google-deepmind/formal-conjectures,

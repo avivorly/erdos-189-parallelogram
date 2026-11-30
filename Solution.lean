@@ -71,7 +71,7 @@ In more detail, by section:
    `f r (U (c * r * s) y) * f s y` at a shear `U` with `c ≠ 0` has average density `≤ 0`.
 5. Geometry: `area_coordinates` writes `dist a b * dist b c * sin (∡ a b c)` as a determinant, and
    `geo_corners` checks that the points `(x + u, y + v)`, `(x + s, y + t)`, `(x - u, y - v)`,
-   `(x - s, y - t)`, in this order, form a counter-clockwise convex parallelogram of area
+   `(x - s, y - t)`, in this order, form a clockwise convex parallelogram of area
    `-2 * (u * t - v * s)` when this is positive.
 6. `avoid_pair`: if a colour class has no parallelogram of area `A`, its symmetric pairs about a
    common centre (`pairObs`) have no incidences at the shear `-A / 2`, so by step 4 their average

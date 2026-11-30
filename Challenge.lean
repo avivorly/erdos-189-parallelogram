@@ -40,8 +40,11 @@ is one colour such that, for every real `area > 0`, that colour class contains f
 `a, b, c, d` with
 
 * `IsCcwConvexPolygon ![a, b, c, d]`: for any three of the four points, taken in the order
-  `a, b, c, d`, the oriented angle at the middle one has sign `1` (strictly counter-clockwise),
-  so `abcd` is a strictly convex quadrilateral with no three vertices collinear;
+  `a, b, c, d`, the oriented angle at the middle one has sign `1`, so `abcd` is a strictly convex
+  quadrilateral with no three vertices collinear. Here `∡ a b c` is the angle at `b` from
+  `a -ᵥ b` to `c -ᵥ b`, so, with the standard orientation of `ℝ²`, sign `1` means that
+  `a, b, c, d` run clockwise. The name "Ccw" and the docstring of the copied definition below
+  come from formal-conjectures;
 * `line[ℝ, a, b] ∥ line[ℝ, c, d]` and `line[ℝ, a, d] ∥ line[ℝ, b, c]`: opposite sides lie on
   parallel lines, so `abcd` is a non-degenerate parallelogram;
 * `dist a b * dist b c * (∡ a b c).sin = area`: the area of that parallelogram is `area`
@@ -114,8 +117,8 @@ end Erdos189
 namespace E189
 
 /-- **Positive answer to the parallelogram variant of Erdős Problem 189.** For every finite
-colouring of the plane, some colour class contains the vertices of a strictly convex,
-counter-clockwise parallelogram `abcd` of every positive area, the area being
+colouring of the plane, some colour class contains the vertices of a strictly convex
+parallelogram `abcd` (vertices in clockwise order) of every positive area, the area being
 `dist a b * dist b c * sin (∡ a b c)`. This is `Erdos189For` for the parallelogram predicate and
 area function of `Erdos189.erdos_189.variants.parallelogram` in formal-conjectures, without the
 `¬` of that statement. -/
